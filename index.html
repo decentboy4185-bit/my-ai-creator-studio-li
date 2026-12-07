@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100d19">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<title>AI Creator Studio</title>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brandmark">✦</div>
+    <div><strong>AI Creator Studio</strong><small>PERSONAL CREATIVE WORKSPACE</small></div>
+    <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">☼</button>
+  </header>
+  <main>
+    <section class="hero">
+      <span class="eyebrow">YOUR PRIVATE AI WORKSPACE</span>
+      <h1>Make something<br><em>extraordinary.</em></h1>
+      <p>Write, design, narrate and assemble your next creation.</p>
+      <button class="primary wide" data-tab="director">✦ Open Auto Director</button>
+    </section>
+
+    <nav class="tabs" aria-label="Studio tools">
+      <button class="tab active" data-tab="director">Director</button>
+      <button class="tab" data-tab="voice">Voice</button>
+      <button class="tab" data-tab="image">Image</button>
+      <button class="tab" data-tab="video">Video</button>
+      <button class="tab" data-tab="subtitles">Subtitles</button>
+      <button class="tab" data-tab="projects">Projects</button>
+    </nav>
+
+    <section class="panel active" id="director">
+      <div class="section-heading"><div><span class="eyebrow">ONE PROMPT WORKFLOW</span><h2>Auto Director</h2></div><span class="pill">BETA</span></div>
+      <label for="directorPrompt">Describe the video you want</label>
+      <textarea id="directorPrompt" rows="4" placeholder="Example: A motivational story about a young entrepreneur, cinematic style, Urdu narration and English subtitles..."></textarea>
+      <div class="two-col">
+        <div><label for="directorLang">Narration language</label><select id="directorLang"><option value="ur">Urdu</option><option value="en">English</option><option value="hi">Hindi</option><option value="ar">Arabic</option></select></div>
+        <div><label for="directorLength">Video length</label><select id="directorLength"><option value="short">Short · 15–60 sec</option><option value="long">Long · 2–10 min</option></select></div>
+      </div>
+      <div class="two-col">
+        <div><label for="directorStyle">Visual style</label><select id="directorStyle"><option>Cinematic realistic</option><option>3D animation</option><option>Anime</option><option>Documentary</option><option>Luxury commercial</option><option>Watercolor</option></select></div>
+        <div><label for="directorCaption">Subtitles</label><select id="directorCaption"><option>Urdu + English</option><option>Urdu</option><option>English</option><option>None</option></select></div>
+      </div>
+      <button class="primary wide" id="makePlan">✦ Build my video plan</button>
+      <div class="notice">This starter version creates a structured storyboard and narration draft. Generative image/video rendering needs a connected provider with available free quota; no paid API is silently used.</div>
+      <div id="directorResult" class="result hidden"></div>
+    </section>
+
+    <section class="panel" id="voice">
+      <div class="section-heading"><div><span class="eyebrow">NARRATION LAB</span><h2>Voice Studio</h2></div></div>
+      <label for="voiceText">Text to speak</label>
+      <textarea id="voiceText" rows="5" placeholder="Type or paste your narration here..."></textarea>
+      <div class="two-col">
+        <div><label for="voiceLang">Language / voice</label><select id="voiceLang"><option value="ur-PK">Urdu (Pakistan)</option><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option><option value="hi-IN">Hindi</option><option value="ar-SA">Arabic</option></select></div>
+        <div><label for="voiceList">Available device voice</label><select id="voiceList"><option value="">Default voice</option></select></div>
+      </div>
+      <label for="voiceStyle">Delivery style</label>
+      <select id="voiceStyle"><option>Natural</option><option>Storytelling</option><option>Energetic</option><option>Calm</option><option>News presenter</option><option>Documentary</option></select>
+      <div class="two-col">
+        <div><label for="voiceRate">Speed <output id="rateOut">1.0×</output></label><input id="voiceRate" type="range" min=".65" max="1.5" step=".05" value="1"></div>
+        <div><label for="voicePitch">Pitch <output id="pitchOut">1.0</output></label><input id="voicePitch" type="range" min=".7" max="1.4" step=".05" value="1"></div>
+      </div>
+      <div class="button-row"><button class="primary" id="speakBtn">▶ Speak</button><button class="secondary" id="stopSpeak">■ Stop</button></div>
+      <p class="muted" id="voiceStatus">Uses voices installed or supplied by your Android browser. Voice availability varies by language and device.</p>
+    </section>
+
+    <section class="panel" id="image">
+      <div class="section-heading"><div><span class="eyebrow">VISUAL LAB</span><h2>Image Studio</h2></div></div>
+      <label for="imagePrompt">Image prompt / poster text</label>
+      <textarea id="imagePrompt" rows="3" placeholder="Describe the scene, subject, lighting and composition..."></textarea>
+      <div class="two-col">
+        <div><label for="imageStyle">Style</label><select id="imageStyle"><option>Cinematic</option><option>Photorealistic</option><option>3D animation</option><option>Anime</option><option>Watercolor</option><option>Luxury product</option><option>Documentary</option></select></div>
+        <div><label for="imageRatio">Aspect ratio</label><select id="imageRatio"><option value="9:16">9:16 · Shorts</option><option value="16:9">16:9 · YouTube</option><option value="1:1">1:1 · Square</option></select></div>
+      </div>
+      <button class="primary wide" id="makePoster">Create local concept poster</button>
+      <canvas id="posterCanvas" width="720" height="1280"></canvas>
+      <button class="secondary wide hidden" id="downloadPoster">Download PNG</button>
+      <div class="notice">The poster tool creates a designed text-based concept image on your phone. It is not AI-generated artwork. Connect an image-generation API in a later integration phase for true text-to-image.</div>
+    </section>
+
+    <section class="panel" id="video">
+      <div class="section-heading"><div><span class="eyebrow">EDIT & EXPORT</span><h2>Video Studio</h2></div></div>
+      <label for="videoTitle">Video title / opening text</label><input id="videoTitle" placeholder="Your video title">
+      <label for="videoImages">Choose photos for a slideshow</label><input id="videoImages" type="file" accept="image/*" multiple>
+      <label for="videoSeconds">Seconds per photo</label><input id="videoSeconds" type="number" min="2" max="12" value="4">
+      <div class="notice">Create a simple motion slideshow from your own photos. Export is WebM where supported by your browser; this is not AI text-to-video.</div>
+      <div class="button-row"><button class="primary" id="previewVideo">Preview</button><button class="secondary" id="recordVideo">Record & export</button></div>
+      <canvas id="videoCanvas" width="720" height="1280"></canvas>
+      <video id="videoPreview" controls playsinline class="hidden"></video>
+      <p class="muted" id="videoStatus">Add at least one photo to begin.</p>
+    </section>
+
+    <section class="panel" id="subtitles">
+      <div class="section-heading"><div><span class="eyebrow">CAPTION DESIGNER</span><h2>Subtitle Studio</h2></div></div>
+      <label for="subtitleText">Paste narration (one sentence per line)</label>
+      <textarea id="subtitleText" rows="6" placeholder="Welcome to my channel.&#10;Today we will learn something new."></textarea>
+      <div class="two-col">
+        <div><label for="subtitleStyle">Subtitle style</label><select id="subtitleStyle"><option value="fancy">Fancy Urdu / Gold</option><option value="clean">Clean white</option><option value="bold">Bold social captions</option></select></div>
+        <div><label for="subtitleLang">Language label</label><select id="subtitleLang"><option>Urdu + English</option><option>Urdu</option><option>English</option></select></div>
+      </div>
+      <button class="primary wide" id="makeSubs">Generate subtitle file (.srt)</button>
+      <div id="subtitleResult" class="result hidden"></div>
+      <p class="muted">This creates editable timed SRT captions with equal placeholder timing. Accurate word-level timing requires speech recognition/alignment in a later phase.</p>
+    </section>
+
+    <section class="panel" id="projects">
+      <div class="section-heading"><div><span class="eyebrow">YOUR WORKSPACE</span><h2>My Projects</h2></div></div>
+      <p class="muted">Save your scripts and project notes on this device.</p>
+      <label for="projectName">Project name</label><input id="projectName" placeholder="My first video">
+      <label for="projectNotes">Notes / script</label><textarea id="projectNotes" rows="4"></textarea>
+      <button class="primary wide" id="saveProject">Save project on this phone</button>
+      <div id="projectList" class="project-list"></div>
+    </section>
+
+    <section class="panel" id="settings">
+      <div class="section-heading"><div><span class="eyebrow">PREFERENCES</span><h2>Settings</h2></div></div>
+      <p class="muted">This version stores projects locally in your browser. Do not put private API keys into a public/shared website. A secure backend is required before adding provider secrets.</p>
+      <button class="secondary wide" id="installHelp">How to install on Android</button>
+      <p class="muted">App version 0.1 · Personal starter build</p>
+    </section>
+  </main>
+  <footer>Made for your personal creative workflow · v0.1</footer>
+</div>
+<script src="app.js"></script>
+</body></html>

@@ -1,0 +1,10 @@
+{
+  "name": "AI Creator Studio",
+  "short_name": "Creator Studio",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#100d19",
+  "theme_color": "#100d19",
+  "description": "Personal creative studio for scripts, voice, images and video projects",
+  "icons": []
+}
